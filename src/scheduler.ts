@@ -100,6 +100,13 @@ export interface DispatchTicket {
   readonly verify?: readonly string[]
   readonly reviewedTaskId?: string
   readonly findingSourceTaskIds?: readonly string[]
+  /**
+   * Other tasks already assigned to this member that have not started yet.
+   * Rendered into the assignment prompt so a resident member never has to guess
+   * an id it cannot see: between two assignments it has no way to look its own
+   * future tasks up, and models fill that gap by inventing plausible ids.
+   */
+  readonly pendingTaskIds?: readonly string[]
 }
 
 function taskProfileSeedId(task: TeamTask): string | undefined {
@@ -248,6 +255,12 @@ acceptanceResults: ${JSON.stringify((ticket.acceptance ?? []).map((criterion) =>
 commandsRun: ${JSON.stringify((ticket.verify ?? []).map((command) => ({ command, status: 'passed', exitCode: 0, evidence: '<observed result>' })))}
 ${kind === 'implementation' || kind === 'repair' ? 'changedPaths: list the actual workspace-relative POSIX paths you changed.\n' : ''}`
     : ''
+  const pendingTasks = ticket.pendingTaskIds === undefined || ticket.pendingTaskIds.length === 0
+    ? ''
+    : `
+
+You also own ${ticket.pendingTaskIds.length} task(s) on this team that have not started yet: ${ticket.pendingTaskIds.join(', ')}.
+If you name or reason about any of them, use exactly these ids. Do not guess, renumber, or infer task ids from list order.`
   return `AgentTeams automatic task assignment from the shared task list.
 
 You are executing as configured member "${ticket.memberName}".
@@ -265,7 +278,7 @@ ${executionPrompt}
 Completed dependency results:
 ${formatDependencyOutputs(ticket.dependencyOutputs)}
 
-Task: ${ticket.taskId}${seed} — ${ticket.subject}${description}${progress === undefined ? '' : `\n\nPrevious worker ${progress.from}, attempt ${progress.attempt}, reported this progress. Verify it before continuing:\n${progress.text}\n`}
+Task: ${ticket.taskId}${seed} — ${ticket.subject}${description}${progress === undefined ? '' : `\n\nPrevious worker ${progress.from}, attempt ${progress.attempt}, reported this progress. Verify it before continuing:\n${progress.text}\n`}${pendingTasks}
 ${staleWorkOrder}${contract === '' ? '' : `\nContract:\n${contract}\n`}
 ${structuredCompletion}
 Attempt: ${ticket.attempt}
@@ -409,6 +422,14 @@ export function installTeamScheduler(ctx: Context, config: SchedulerConfig): Tea
           await writeTeam(stateRoot, fresh)
           const profileSeedId = taskProfileSeedId(task)
           const protocol = teamProfileProtocol(fresh)
+          // Tasks queued for this member that have not started yet. A resident
+          // member only ever sees the assignment it is running, so without this
+          // it can only guess the ids of its remaining work.
+          const pendingTaskIds = fresh.tasks
+            .filter((candidate) => candidate.id !== task.id
+              && candidate.assignee === currentMember.name
+              && candidate.status === 'pending')
+            .map((candidate) => candidate.id)
           return {
             taskId: task.id,
             memberName: currentMember.name,
@@ -439,6 +460,7 @@ export function installTeamScheduler(ctx: Context, config: SchedulerConfig): Tea
             ...task.verify === undefined ? {} : { verify: task.verify },
             ...task.reviewedTaskId === undefined ? {} : { reviewedTaskId: task.reviewedTaskId },
             ...task.findingSourceTaskIds === undefined ? {} : { findingSourceTaskIds: task.findingSourceTaskIds },
+            ...pendingTaskIds.length === 0 ? {} : { pendingTaskIds },
             dependencyOutputs: collectCompletedDependencyOutputs(
               fresh.tasks,
               task.id,

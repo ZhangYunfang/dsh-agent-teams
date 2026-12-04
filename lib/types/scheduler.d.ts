@@ -67,6 +67,13 @@ export interface DispatchTicket {
     readonly verify?: readonly string[];
     readonly reviewedTaskId?: string;
     readonly findingSourceTaskIds?: readonly string[];
+    /**
+     * Other tasks already assigned to this member that have not started yet.
+     * Rendered into the assignment prompt so a resident member never has to guess
+     * an id it cannot see: between two assignments it has no way to look its own
+     * future tasks up, and models fill that gap by inventing plausible ids.
+     */
+    readonly pendingTaskIds?: readonly string[];
 }
 /**
  * Recursively collect `status=completed` ancestors of `taskId` in topological
