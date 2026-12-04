@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@zhangyunfang/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@zhangyunfang/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="npm version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0B7285?style=flat-square" alt="MIT license"></a>
   <a href="./cordis.patch.yml"><img src="https://img.shields.io/badge/DSH-Web%20%2B%20Headless-5B4CF0?style=flat-square" alt="DSH Web and Headless"></a>
 </p>
@@ -36,7 +36,7 @@ Ask in natural language. The plugin provides the team protocol, 14 coordination 
 
 ## Releases
 
-[Latest release](https://github.com/NanmiCoder/dsh-agent-teams/releases/latest) tells every member the ids of its own not-yet-started tasks, so a resident member no longer has to invent task ids when it reports between two assignments. Harness `0.2.2-rc.5` remains the recommended host. See the [tested matrix](./compatibility.json) and [release notes](./release-notes/v0.1.33.md).
+[Latest release](https://github.com/ZhangYunfang/dsh-agent-teams/releases/latest) tells every member the ids of its own not-yet-started tasks, so a resident member no longer has to invent task ids when it reports between two assignments. Harness `0.2.2-rc.5` remains the recommended host. See the [tested matrix](./compatibility.json) and [release notes](./release-notes/v0.1.33.md).
 
 ## Why AgentTeams?
 
@@ -76,16 +76,16 @@ CI verifies the exact hosts listed above the last row. The installer accepts oth
 In the app sidebar, open **Plugins → Add plugin**. You can install directly from GitHub by pasting this repository URL into the plugin input, without a version, tag, or commit suffix:
 
 ```text
-https://github.com/NanmiCoder/dsh-agent-teams
+https://github.com/ZhangYunfang/dsh-agent-teams
 ```
 
 This installs from the default branch and is available immediately after release. The equivalent shorthand is also supported:
 
 ```text
-github:NanmiCoder/dsh-agent-teams
+github:ZhangYunfang/dsh-agent-teams
 ```
 
-For npm installation, enter the versioned spec `@nanmicoder/dsh-agent-teams@0.1.33`. Desktop's pnpm 11 defaults to a 24-hour minimum release age: for 24 hours after a release, a bare package name or `@latest` installs the previous version even when the preview shows the newest one, and the installation fails if that version is incompatible with your host. An exact version installs immediately. Changing registry mirrors does not remove this policy. GitHub access is required for the Git route; it may contain newer code than npm.
+For npm installation, enter the versioned spec `@zhangyunfang/dsh-agent-teams@0.1.33` — **this fork is not published to npm yet, so use the Git route below until it is**. Desktop's pnpm 11 defaults to a 24-hour minimum release age: for 24 hours after a release, a bare package name or `@latest` installs the previous version even when the preview shows the newest one, and the installation fails if that version is incompatible with your host. An exact version installs immediately. Changing registry mirrors does not remove this policy. GitHub access is required for the Git route; it may contain newer code than npm.
 
 For an existing npm installation, open **Plugins**, check for updates, then select **0.1.33** and confirm **Update**. The desktop updater requests the selected exact plugin version.
 
@@ -107,7 +107,7 @@ The command selects the host's npm `latest`. To install the recommended host exp
 Install or upgrade from npm with an exact version (currently `0.1.33`):
 
 ```sh
-dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.33
+dsh plugin --profile web add --save-exact @zhangyunfang/dsh-agent-teams@0.1.33
 ```
 
 For a CLI-managed installation, replace `web` with your active CLI profile. **Stop and restart that profile's Harness process, then refresh the browser.** Installing the plugin does not upgrade Harness; the host and plugin have independent `latest` channels.
@@ -115,7 +115,7 @@ For a CLI-managed installation, replace `web` with your active CLI profile. **St
 Alternatively, install or update from the latest GitHub default branch without a tag or commit suffix:
 
 ```sh
-dsh plugin --profile web add github:NanmiCoder/dsh-agent-teams
+dsh plugin --profile web add github:ZhangYunfang/dsh-agent-teams
 ```
 
 To update, run the command again with the new version, then restart the profile; a bare package name can retain an already installed exact version. For 24 hours after a release, a bare package name or `@latest` installs the previous version. If a registry mirror has not synced the release, append `--registry=https://registry.npmjs.org` to the npm command. GitHub default-branch code may be newer than npm `latest`. The default branch includes the verified server, client, and type build outputs in `lib/`. The repository distributes these outputs so installation does not need a `prepare` hook or build-script approval. Source maintainers must run `pnpm build` and update the committed outputs whenever the source changes. Existing npm releases remain immutable.

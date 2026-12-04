@@ -1689,7 +1689,17 @@ export function canDeclareDelivery(team: TeamState, audit: DeliveryAudit = {}): 
 
   if (implementations.some((item) => item.status === 'completed') && !reviews.some((item) => item.status === 'completed' && item.verdict === 'pass')) {
     if (!blockers.some((item) => item.includes('review'))) {
-      blockers.push('completed implementation has no passing review')
+      // Name the unreviewed artifacts and the fix. A bare "has no passing
+      // review" leaves the reader to work out both which task is meant and that
+      // the unit a review accepts is `kind=review` — a work-kind review of the
+      // same artifact never clears this gate.
+      const unreviewed = implementations
+        .filter((item) => item.status === 'completed')
+        .map((item) => item.id)
+        .join(', ')
+      blockers.push(
+        `completed implementation has no passing review (${unreviewed}): create a kind=review task whose reviewedTaskId points at one of them, then let it reach verdict=pass`,
+      )
     }
   }
 

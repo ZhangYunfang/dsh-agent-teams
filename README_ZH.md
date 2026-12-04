@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="npm 版本"></a>
+  <a href="https://www.npmjs.com/package/@zhangyunfang/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@zhangyunfang/dsh-agent-teams?style=flat-square&amp;color=5B4CF0" alt="npm 版本"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0B7285?style=flat-square" alt="MIT 许可证"></a>
   <a href="./cordis.patch.yml"><img src="https://img.shields.io/badge/DSH-Web%20%2B%20Headless-5B4CF0?style=flat-square" alt="DSH Web 与 Headless"></a>
 </p>
@@ -36,7 +36,7 @@
 
 ## 版本更新
 
-[最新发布](https://github.com/NanmiCoder/dsh-agent-teams/releases/latest) 会让每名成员获知自己名下尚未开始的任务 id，常驻成员在两次派活之间汇报时不再需要猜编号。推荐宿主仍为 Harness `0.2.2-rc.5`。详见[测试矩阵](./compatibility.json)和[发布说明](./release-notes/v0.1.33.md)。
+[最新发布](https://github.com/ZhangYunfang/dsh-agent-teams/releases/latest) 会让每名成员获知自己名下尚未开始的任务 id，常驻成员在两次派活之间汇报时不再需要猜编号。推荐宿主仍为 Harness `0.2.2-rc.5`。详见[测试矩阵](./compatibility.json)和[发布说明](./release-notes/v0.1.33.md)。
 
 ## 为什么需要 AgentTeams？
 
@@ -75,16 +75,16 @@ CI 验证表中最后一行之前的精确宿主版本。安装器也接受达�
 在应用侧栏打开「插件 → 添加插件」，可以直接通过 GitHub 地址安装。在插件输入框中粘贴下面的仓库地址，无需追加版本号、tag 或 commit：
 
 ```text
-https://github.com/NanmiCoder/dsh-agent-teams
+https://github.com/ZhangYunfang/dsh-agent-teams
 ```
 
 此方式从默认分支安装，刚发布后即可使用。也支持下面的等价简写：
 
 ```text
-github:NanmiCoder/dsh-agent-teams
+github:ZhangYunfang/dsh-agent-teams
 ```
 
-从 npm 安装时输入带版本号的包名 `@nanmicoder/dsh-agent-teams@0.1.33`。桌面端的 pnpm 11 默认不自动安装发布未满 24 小时的版本：新版发布后的 24 小时内，不带版本号或使用 `@latest` 都会装到上一个版本，即使预览显示的是新版；如果上一个版本与你的宿主不兼容，安装会失败。写明版本号可以立即安装该版本；更换镜像源不会消除这项规则。GitHub 方式需要能够访问 GitHub，默认分支代码可能先于 npm 发布。
+从 npm 安装时输入带版本号的包名 `@zhangyunfang/dsh-agent-teams@0.1.33`（**本 fork 尚未发布到 npm，在此之前请使用下方的 Git 方式安装**）。桌面端的 pnpm 11 默认不自动安装发布未满 24 小时的版本：新版发布后的 24 小时内，不带版本号或使用 `@latest` 都会装到上一个版本，即使预览显示的是新版；如果上一个版本与你的宿主不兼容，安装会失败。写明版本号可以立即安装该版本；更换镜像源不会消除这项规则。GitHub 方式需要能够访问 GitHub，默认分支代码可能先于 npm 发布。
 
 已通过 npm 安装的用户，在「插件」页检查更新，选择 **0.1.33** 并确认更新即可。桌面端会请求所选的精确插件版本。
 
@@ -106,7 +106,7 @@ dsh --version
 从 npm 安装或升级插件时写明版本号（当前正式版为 `0.1.33`）：
 
 ```sh
-dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.33
+dsh plugin --profile web add --save-exact @zhangyunfang/dsh-agent-teams@0.1.33
 ```
 
 CLI 管理的安装可将 `web` 换成实际使用的 CLI profile。**安装后，停止并重新启动该 profile 的 Harness 进程，再刷新浏览器。** 安装插件不会自动升级宿主；Harness 的 `latest` 与插件的 `latest` 是两个独立渠道。
@@ -114,7 +114,7 @@ CLI 管理的安装可将 `web` 换成实际使用的 CLI profile。**安装后�
 也可以从 GitHub 默认分支安装或更新，无需追加 tag 或 commit：
 
 ```sh
-dsh plugin --profile web add github:NanmiCoder/dsh-agent-teams
+dsh plugin --profile web add github:ZhangYunfang/dsh-agent-teams
 ```
 
 更新时把命令里的版本号换成新版本再运行，然后重启对应 profile；已有安装只重复裸包名时，包管理器可能保留旧的精确版本。不带版本号或使用 `@latest` 时，新版发布后的 24 小时内会装到上一个版本。镜像源尚未同步新发布时，可在 npm 命令后追加 `--registry=https://registry.npmjs.org`。GitHub 默认分支的代码可能先于 npm `latest` 发布；默认分支包含已验证的 `lib/` 构建产物。仓库随代码分发服务端、客户端和类型产物，安装时不需要执行 `prepare` 或批准构建脚本。源码维护者每次修改源码后，都需运行 `pnpm build` 并更新已提交的产物。已经发布的 npm 产物保持不变。
